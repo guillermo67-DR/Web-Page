@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DOM and Events Assignment</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 40px;
+            line-height: 1.6;
+        }
+        .section {
+            margin-bottom: 30px;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        /* Style for the hover box (Requirement 6) */
+        #hoverBox {
+            width: 150px;
+            height: 150px;
+            background-color: #3498db;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        button {
+            padding: 10px 15px;
+            font-size: 14px;
+            cursor: pointer;
+            margin-right: 10px;
+        }
+        input {
+            padding: 8px;
+            font-size: 14px;
+            width: 250px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>My JavaScript Page</h1>
+
+    <div class="section">
+        <h3>1. Selecting & Changing Elements</h3>
+        <p id="message">This is the original text.</p>
+        <button id="changeTextBtn">Change Text & Color</button>
+    </div>
+
+    <div class="section">
+        <h3>2. Click Event Alert</h3>
+        <button id="alertBtn">Click Me for an Alert</button>
+    </div>
+
+    <div class="section">
+        <h3>3. Mouseover Event</h3>
+        <div id="hoverBox">Hover over me!</div>
+    </div>
+
+    <div class="section">
+        <h3>4. Keypress/Input Event</h3>
+        <label for="textInput">Type something: </label>
+        <input type="text" id="textInput" placeholder="Start typing...">
+        <p><strong>Real-time output:</strong> <span id="realTimeOutput"></span></p>
+    </div>
+
+    <script>
+        // --- REQUIREMENTS 3 & 4: Text & Color Change ---
+        const messagePara = document.getElementById('message');
+        const changeTextBtn = document.getElementById('changeTextBtn');
+
+        changeTextBtn.addEventListener('click', () => {
+            // Requirement 3: Change text
+            messagePara.textContent = "You clicked the button!";
+            // Requirement 4 (Bonus): Change text color
+            messagePara.style.color = "#e74c3c"; // Changes text to red
+        });
+
+
+        // --- REQUIREMENT 5: Click Event Alert ---
+        const alertBtn = document.getElementById('alertBtn');
+        
+        alertBtn.addEventListener('click', () => {
+            alert("Button was clicked successfully!");
+        });
+
+
+        // --- REQUIREMENT 6: Mouseover Event ---
+        const hoverBox = document.getElementById('hoverBox');
+
+        // Changes background color when mouse enters
+        hoverBox.addEventListener('mouseover', () => {
+            hoverBox.style.backgroundColor = '#2ecc71'; // Changes to green
+            hoverBox.textContent = "Looking good!";
+        });
+
+        // Optional: Resets the color when mouse leaves so you can test it repeatedly
+        hoverBox.addEventListener('mouseout', () => {
+            hoverBox.style.backgroundColor = '#3498db'; // Resets to original blue
+            hoverBox.textContent = "Hover over me!";
+        });
+
+
+        // --- REQUIREMENT 7: Keypress / Real-time Input Event ---
+        const textInput = document.getElementById('textInput');
+        const realTimeOutput = document.getElementById('realTimeOutput');
+
+        // Using the 'input' event is best practice for real-time tracking 
+        // as it catches backspaces, deletes, and pastes perfectly.
+        textInput.addEventListener('input', (event) => {
+            realTimeOutput.textContent = event.target.value;
+        });
+    </script>
+</body>
+</html>
